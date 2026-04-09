@@ -1,0 +1,11 @@
+# No arquivo docker-compose.yml na raiz do projeto
+services:
+  db:
+    image: postgres
+    restart: always
+    environment:
+      POSTGRES_USER: erickbittencourt        # <--- Este é o usuário
+      POSTGRES_PASSWORD: Erk300163150421.  # <--- Esta é a senha
+      POSTGRES_DB: fengApi
+    ports:
+      - "5432:5432"

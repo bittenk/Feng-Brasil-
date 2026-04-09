@@ -1,0 +1,45 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = "postgres://b25f4eb52a45f179d54f265fb8fbe342d3bd68112ec4dc94fb49c65f496eabbd:sk_jJk5hcKF_IF4pyPmxtkCc@db.prisma.io:5432/postgres?sslmode=require"
+}
+
+model Client {
+  id     Int     @id @default(autoincrement())
+  name   String
+  email  String  @unique
+  phone  String
+  orders Order[]
+}
+
+model Item {
+  id          Int         @id @default(autoincrement())
+  name        String
+  description String
+  price       Float
+  orders      OrderItem[]
+}
+
+model Order {
+  id         Int         @id @default(autoincrement())
+  totalValue Float       
+  createdAt  DateTime    @default(now())
+  
+  // RELAÇÃO COM CLIENTE (Faltava isso)
+  clientId   Int
+  client     Client      @relation(fields: [clientId], references: [id])
+  
+  // RELAÇÃO COM OS ITENS DO PEDIDO
+  items      OrderItem[]
+}
+
+model OrderItem {
+  id      Int   @id @default(autoincrement())
+  orderId Int
+  itemId  Int
+  item    Item  @relation(fields: [itemId], references: [id])
+  order   Order @relation(fields: [orderId], references: [id])
+}

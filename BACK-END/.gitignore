@@ -1,0 +1,18 @@
+# Dependências
+node_modules/
+
+# Variáveis de Ambiente (Onde ficam a URL do MongoDB/Postgres e senhas)
+.env
+
+# Logs de Erro
+logs
+*.log
+npm-debug.log*
+
+# Prisma (Evita subir o arquivo do banco local SQLite se estiver usando um)
+/prisma/*.db
+/prisma/*.db-journal
+
+# Dados do Sistema Operacional
+.DS_Store
+Thumbs.db
