@@ -46,9 +46,9 @@ const OrderList = () => {
   const carregarDados = () => {
     setLoading(true);
     Promise.all([
-      axios.get("http://localhost:3000/api/orders"),
-      axios.get("http://localhost:3000/api/items"),
-      axios.get("http://localhost:3000/api/clients"),
+      axios.get("https://feng-brasil.onrender.com/api/orders"),
+      axios.get("https://feng-brasil.onrender.com/api/items"),
+      axios.get("https://feng-brasil.onrender.com/api/clients"),
     ])
       .then(([resOrders, resItems, resClients]) => {
         setPedidos(resOrders.data);
@@ -69,7 +69,7 @@ const OrderList = () => {
     // Alerta de confirmação nativo do navegador
     if (window.confirm("Deseja realmente excluir este pedido? Esta ação é irreversível.")) {
       try {
-        await axios.delete(`http://localhost:3000/api/orders/${id}`);
+        await await axios.delete(`https://feng-brasil.onrender.com/api/orders/${id}`);
         carregarDados(); // Recarrega a tabela após excluir
       } catch (err) {
         console.error("Erro ao remover:", err);
@@ -91,7 +91,7 @@ const OrderList = () => {
   const salvarCliente = async (e) => {
     e.preventDefault();
     try {
-      await axios.post("http://localhost:3000/api/clients", {
+      await axios.post("https://feng-brasil.onrender.com/api/clients", {
         name: nomeCliente, email: emailCliente, phone: telefoneCliente,
       });
       alert("Cliente cadastrado!");
@@ -108,7 +108,7 @@ const OrderList = () => {
         const item = itensCardapio.find((i) => i.id === Number(id));
         return acc + (item?.price || 0);
       }, 0);
-      await axios.post("http://localhost:3000/api/orders", {
+      await axios.post("https://feng-brasil.onrender.com/api/orders", {
         clientId: Number(clienteSelecionado),
         items: itensSelecionados.map((id) => Number(id)),
         totalValue: total,
